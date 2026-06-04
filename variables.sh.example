@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# ─────────────────────────────────────────────────────────────────────────────
+# Conditional Access Inspector — Engineer Variables
+#
+# Copy this file to variables.sh and fill in your values.
+#   cp variables.sh.example variables.sh
+#
+# variables.sh is listed in .gitignore — never commit it.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Azure Identity ────────────────────────────────────────────────────────────
+# Find these with: az account show
+SUBSCRIPTION_ID=""   # e.g. 00000000-0000-0000-0000-000000000000
+TENANT_ID=""         # e.g. 00000000-0000-0000-0000-000000000000
+
+# ── Resource Group ────────────────────────────────────────────────────────────
+RESOURCE_GROUP_NAME="rg-cai-test"
+LOCATION="eastus"    # Run: az account list-locations --query "[].name" -o tsv
+
+# ── Naming Prefix ─────────────────────────────────────────────────────────────
+# Used as the prefix for all Azure resource names.
+# Requirements: 3–12 characters, lowercase letters and numbers only, no dashes.
+# Example: "cai" → cai-func, cai-kv, cai-swa
+# Note: Storage account name is derived from this prefix and must be globally
+# unique. If deployment fails on the storage account name collision, change
+# this prefix and redeploy.
+RESOURCE_PREFIX="cai"
+
+# ── Custom Domain (optional) ──────────────────────────────────────────────────
+# Leave blank to use the default *.azurestaticapps.net hostname.
+# If set, configure the custom domain in the Azure portal after deployment:
+#   Static Web App → Custom domains → Add
+# Note: DNS configuration is NOT automated — see README for manual steps.
+SWA_CUSTOM_DOMAIN=""

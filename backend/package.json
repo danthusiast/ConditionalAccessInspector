@@ -1,0 +1,23 @@
+{
+  "name": "conditional-access-inspector-backend",
+  "version": "1.0.0",
+  "description": "Azure Functions backend for Conditional Access Inspector",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "prestart": "npm run build",
+    "start": "func start",
+    "test": "echo \"No tests\" && exit 0"
+  },
+  "engines": { "node": ">=20.0.0" },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/msal-node": "^2.0.0",
+    "@microsoft/microsoft-graph-client": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
